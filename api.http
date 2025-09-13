@@ -1,0 +1,42 @@
+### Login as a standard user
+# @name loginUser
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "password123"
+}
+
+@jwt_token = {{loginUser.response.body.token}}
+
+###
+### Access profile with user token (this should work)
+GET http://localhost:8080/profile
+Authorization: Bearer {{jwt_token}}
+
+###
+### Access admin panel with user token (this should fail with 403 Forbidden)
+GET http://localhost:8080/admin
+Authorization: Bearer {{jwt_token}}
+
+###
+# --------------------------------------------------
+###
+
+### Login as an admin user
+# @name loginAdmin
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "username": "bob",
+  "password": "password123"
+}
+
+@admin_jwt_token = {{loginAdmin.response.body.token}}
+
+###
+### Access admin panel with admin token (this should work)
+GET http://localhost:8080/admin
+Authorization: Bearer {{admin_jwt_token}}
